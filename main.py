@@ -8,7 +8,8 @@ bitmap font defined in this file, so the output is byte-identical on
 every run and on any machine with a Python 3 standard library.
 
 Run:  python3 main.py
-Out:  output/entry.png   (1024 x 1024, under 1 MiB)
+Out:  /output/entry.png   (1024 x 1024, under 1 MiB)
+      MAKEFUN_OUTPUT_DIR stands in for /output outside the grader.
 
 Facts: see VERIFICATION-20261129.md. Six stories, all reported
 29 Nov 2026. Spain has no result yet at press time; Myanmar casualty
@@ -401,8 +402,9 @@ def main():
                        "VERIFIED 29 NOV 2026 - DRAWN IN CODE, NO PHOTOS",
                        2, GREY)
 
-    here = os.path.dirname(os.path.abspath(__file__))
-    out_dir = os.path.join(here, "output")
+    # Grader: the repo is read-only at /bot, output is writable /output.
+    # MAKEFUN_OUTPUT_DIR stands in for /output outside the grader.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.png")
     size = write_png(out_path)
